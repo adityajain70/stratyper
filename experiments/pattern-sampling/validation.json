@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-01",
+  "base_commit": "8669115",
+  "offline_tests": {
+    "command": "python -m pytest -q tests",
+    "passed": 17,
+    "python": "3.11.17",
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "scope": "real selector/prompt/discovery/class bodies, mocked SDK and embedding imports"
+  },
+  "compileall": "passed",
+  "diff_whitespace": "passed",
+  "full_collection_preflight": [
+    {
+      "collection": "NYC-E",
+      "tables": 373,
+      "eligible_columns": 3409,
+      "published_cache_hashes_verified": 3,
+      "column_alignment": "passed"
+    },
+    {
+      "collection": "NYC-CG",
+      "tables": 331,
+      "eligible_columns": 3071,
+      "published_cache_hashes_verified": 3,
+      "column_alignment": "passed"
+    }
+  ],
+  "synthetic": {
+    "file": "synthetic_diagnostic.csv",
+    "configurations": 54,
+    "seeds_per_configuration": 200
+  },
+  "paid_api_calls": 0,
+  "embedding_recomputations": 0,
+  "not_run": [
+    "live production CTD/CCTA",
+    "live judge",
+    "full dependency/model import smoke",
+    "human redundancy audit",
+    "table bootstrap intervals"
+  ]
+}

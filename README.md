@@ -146,3 +146,7 @@ python src/stratyper.py --config config/stratyper.yaml [OPTIONAL --print --evalu
 ## Datasets
 
 Datasets and corresponding metadata can be found in [Google Drive](https://drive.google.com/file/d/13h4nXcYq6o_eccmxBJryPvF0qqA3ECAH/view?usp=sharing). Simply download them and specify necessary paths in the `.yaml` configurations.
+
+## Pattern-aware discovery sampling (S1)
+
+See [the partner handoff](experiments/pattern-sampling/HANDOFF.md) for the discovery-only pattern sampler, controlled length/random comparisons, offline checks, saved-embedding reuse, and funded run/evaluation commands. No paid experimental outcomes are claimed in this implementation.

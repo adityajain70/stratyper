@@ -1,0 +1,5 @@
+# CPU-only offline tests/preflight; no torch, model downloads, or API credentials.
+pandas>=2.2.3,<3
+numpy<2
+PyYAML
+pytest

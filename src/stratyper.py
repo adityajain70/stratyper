@@ -1,3 +1,4 @@
+from discovery_sampling import SAMPLERS
 import argparse
 import os
 import pandas as pd
@@ -19,7 +20,14 @@ class Stratyper:
     def __init__(self, dataset_path: str, respath: str, metadata_path: str, other_annotations_paths: dict[str, str], thresholds: dict[str, list[float]], 
                  number_of_samples_ctd: int, number_of_samples_ccta: int,number_of_rows_ccta: int, number_of_rows_judge:int,
                  min_cluster_size: int, sampling_type: str, providers: dict[str, str], models: dict[str, str], 
-                 temperatures: dict[str, float], context:str, ccta_refinement: bool = False):
+                 temperatures: dict[str, float], context:str, ccta_refinement: bool = False,
+                 discovery_sampler: str = "baseline", discovery_seed: int = 42):
+        if discovery_sampler not in SAMPLERS:
+            raise ValueError(f'Unknown discovery sampler: {discovery_sampler}')
+        if number_of_samples_ctd < 0:
+            raise ValueError('number_of_samples_ctd must be nonnegative')
+        self.discovery_sampler = discovery_sampler
+        self.discovery_seed = discovery_seed
         self.dataset_path= dataset_path
         self.respath = respath
         self.metadata_path = metadata_path
@@ -47,6 +55,23 @@ class Stratyper:
 
         if not os.path.exists(self.respath):
             os.makedirs(self.respath)
+
+        # Prevent a raw CLI run from silently adopting another sampler's caches.
+        sampling_path = os.path.join(self.respath, 'discovery_sampling.json')
+        sampling_config = dict(sampler=discovery_sampler, seed=discovery_seed,
+                               budget=number_of_samples_ctd, legacy_sampling=sampling_type)
+        if os.path.exists(sampling_path):
+            with open(sampling_path) as file:
+                if json.load(file) != sampling_config:
+                    raise ValueError('Discovery settings changed; use a fresh results_path')
+        else:
+            existing = set(os.listdir(self.respath))
+            if discovery_sampler != 'baseline' and existing - {'run_manifest.json'}:
+                raise ValueError('Controlled sampling requires a fresh results_path')
+            # Preserve compatibility with unmarked historical baseline outputs.
+            if not existing or existing == {'run_manifest.json'}:
+                with open(sampling_path, 'w') as file:
+                    json.dump(sampling_config, file, sort_keys=True)
 
         for fname in os.listdir(self.dataset_path):
             if fname.endswith('.csv'):
@@ -211,7 +236,8 @@ class Stratyper:
                                     api_ctd=self.providers['ctd'], model_ctd=self.models['ctd'], sampling=self.sampling_type, 
                                     num_samples=self.number_of_samples_ctd, temperature=self.temperatures['ctd'], context=self.context, 
                                     num_rows=self.number_of_rows_ccta, ccta_refinement=self.ccta_refinement, logpath_ccta_refinement=logpath_ccta_refinement, 
-                                    api_ccta_refinement=api_ccta_refinement, model_ccta_refinement=model_ccta_refinement)
+                                    api_ccta_refinement=api_ccta_refinement, model_ccta_refinement=model_ccta_refinement,
+                                    discovery_sampler=self.discovery_sampler, discovery_seed=self.discovery_seed)
         else:
 
             
@@ -226,7 +252,8 @@ class Stratyper:
                                 api_ctd=self.providers['ctd'], model_ctd=self.models['ctd'], sampling=self.sampling_type,
                                 num_samples=self.number_of_samples_ctd, temperature=self.temperatures['ctd'], context=self.context, 
                                 num_rows=self.number_of_rows_ccta, ccta_refinement=self.ccta_refinement, logpath_ccta_refinement=logpath_ccta_refinement, 
-                                api_ccta_refinement=api_ccta_refinement, model_ccta_refinement=model_ccta_refinement)
+                                api_ccta_refinement=api_ccta_refinement, model_ccta_refinement=model_ccta_refinement,
+                                    discovery_sampler=self.discovery_sampler, discovery_seed=self.discovery_seed)
 
 
             for name_threshold, value_threshold in zip(self.thresholds['name_clusters'][1:], self.thresholds['value_clusters'][1:]):
@@ -352,7 +379,8 @@ class Stratyper:
                                         cluster_type_annotation(self.dataset_path, cluster, log_path=os.path.join(self.respath, 'logs_ctd.jsonl'), 
                                                                 api=self.providers['ctd'], model=self.models['ctd'], num_samples=self.number_of_samples_ctd, whole_cluster=True, 
                                                                 sampling=self.sampling_type, multiple_types=multiple_types, semantic_types=types_to_use,
-                                                                inverted_index=inverted_index, temperature=self.temperatures['ctd'], context=self.context)
+                                                                inverted_index=inverted_index, temperature=self.temperatures['ctd'], context=self.context,
+                                                                discovery_sampler=self.discovery_sampler, discovery_seed=self.discovery_seed)
                         total_input_tokens += input_tokens
                         total_output_tokens += output_tokens
                     answer = response['answer']
@@ -951,7 +979,8 @@ if __name__ == "__main__":
                           thresholds={'name_clusters': config['name_clusters'], 'value_clusters': config['value_clusters']}, number_of_samples_ctd=config['number_of_samples_ctd'],
                           number_of_samples_ccta=config['number_of_samples_ccta'], number_of_rows_ccta=config['number_of_rows_ccta'], 
                           number_of_rows_judge=config['number_of_samples_judge'], min_cluster_size=config['min_cluster_size'], 
-                          sampling_type=config['sampling_type'], context=config['context'], ccta_refinement=config.get('ccta_refinement', False))
+                          sampling_type=config['sampling_type'], context=config['context'], ccta_refinement=config.get('ccta_refinement', False),
+                          discovery_sampler=config.get('discovery_sampler', 'baseline'), discovery_seed=config.get('random_seed', 42))
     
     if args.print_progress:
         print('Computing Metadata, Content and Seed Clusters...')

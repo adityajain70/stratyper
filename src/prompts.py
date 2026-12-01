@@ -1,10 +1,18 @@
+from discovery_sampling import discovery_values_to_text
 from utils import df_to_text, sample_values_to_text
 import pandas as pd
 from collections import Counter
 
 def cluster_type_annotation_prompt(dfs:list[pd.DataFrame], cols:list[str], num_samples:int=5, semantic_types:list[str|tuple[str]]=None, 
                                    sampling:str='length', whole_cluster_samples:bool=False, multiple_types:bool=False, context:str=None,
-                                   inverted_index:dict[str, set[str]]=None) -> tuple[str, str]:
+                                   inverted_index:dict[str, set[str]]=None, discovery_sampler="baseline",
+                                   discovery_seed=42, column_ids=None) -> tuple[str, str]:
+    def sample_discovery(sample_dfs, sample_cols, ids):
+        if discovery_sampler == 'baseline':
+            return sample_values_to_text(sample_dfs, sample_cols, sampling, inverted_index, num_samples)
+        return discovery_values_to_text(sample_dfs, sample_cols, ids, discovery_sampler, num_samples, discovery_seed)
+
+    column_ids = column_ids or [('', col) for col in cols]
     system_message = "You are an AI assistant that strictly follows instructions."
     plurality_user_message = "all distinct semantic types that accurately describe" if multiple_types else "the semantic type that accurately describes"
 
@@ -64,11 +72,11 @@ Your task is to identify {plurality_user_message} the data within a group of col
 
     if whole_cluster_samples:   
         user_message += f"\n\nColumn names in cluster: {' | '.join(list(set(cols)))}"
-        user_message += f"\n\nSample Values: {sample_values_to_text(dfs, cols, sampling, inverted_index, num_samples)}"
+        user_message += f"\n\nSample Values: {sample_discovery(dfs, cols, column_ids)}"
     else:
         for i, df in enumerate(dfs):
             user_message += f"\n\n{i+1}. Column Name: {cols[i]}\n"
-            user_message += f"Sample Values: {sample_values_to_text([df], [cols[i]], sampling, inverted_index,num_samples)}"            
+            user_message += f"Sample Values: {sample_discovery([df], [cols[i]], [column_ids[i]])}"
 
     if context and context_content_message:
         user_message += context_content_message

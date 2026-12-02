@@ -1,1 +1,9 @@
 stratyper_datasets
+# Local Python/test products and S1 production artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+experiments/pattern-sampling/runs/
+experiments/pattern-sampling/evaluation/
+experiments/pattern-sampling/local-config/

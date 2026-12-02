@@ -1,3 +1,4 @@
+import time
 from prompts import column_type_annotation, \
     closed_column_type_annotation, cluster_type_annotation_prompt, judge_column_type_prompt
 from utils import extract_dict_from_response, log_llm_call, suppress_output, get_client
@@ -29,6 +30,7 @@ def llm_cta_directory(dataset_path:str, log_filepath:str=None, api:str='ollama',
             cta_system_message, cta_user_message = column_type_annotation(df, coverage=coverage, num_rows=number_of_rows, column=column, multiple_types=multiple_types, semantic_types=list(semantic_types) if semantic_types else None, prompt_type=prompt_type)
 
             try:
+                call_started = time.perf_counter()
                 completion = client.chat.completions.create(
                     model=model,
                     temperature=temperature,
@@ -46,6 +48,7 @@ def llm_cta_directory(dataset_path:str, log_filepath:str=None, api:str='ollama',
                  raise Exception("Error")
 
             while not completion.choices: # until completion is not None
+                call_started = time.perf_counter()
                 completion = client.chat.completions.create(
                     model=model,
                     temperature=temperature,
@@ -60,7 +63,9 @@ def llm_cta_directory(dataset_path:str, log_filepath:str=None, api:str='ollama',
                 )
             response = completion.choices[0].message.content
             if log_filepath:
-                log_llm_call(logpath=log_filepath, prompt=cta_user_message, response=response, model=model, filepath=dataset, column=column)
+                log_llm_call(logpath=log_filepath, prompt=cta_user_message, response=response, model=model, filepath=dataset, column=column,
+                             usage=completion.usage.model_dump() if completion.usage else None,
+                             latency_seconds=time.perf_counter() - call_started)
 
             input_tokens = completion.usage.prompt_tokens
             output_tokens = completion.usage.completion_tokens
@@ -135,6 +140,7 @@ def closed_cta_single(file_path:str, log_path:str=None, api:str='ollama', model:
                                                                            numerical=is_numeric_dtype(df[column]), 
                                                                            inverted_index=inverted_index, multiple_types=False if is_numeric_dtype(df[column]) else True)
 
+    call_started = time.perf_counter()
     completion = client.chat.completions.create(
         model=model,
         temperature=temperature,
@@ -149,6 +155,7 @@ def closed_cta_single(file_path:str, log_path:str=None, api:str='ollama', model:
     )
 
     while not completion.choices: # until completion is not None
+                call_started = time.perf_counter()
                 completion = client.chat.completions.create(
                     model=model,
                     temperature=temperature,
@@ -165,7 +172,9 @@ def closed_cta_single(file_path:str, log_path:str=None, api:str='ollama', model:
 
     # Log the LLM call
     if log_path:
-        log_llm_call(logpath=log_path, prompt=ccta_user_message, response=response, model=model, filepath=file_path, column=column)
+        log_llm_call(logpath=log_path, prompt=ccta_user_message, response=response, model=model, filepath=file_path, column=column,
+                     usage=completion.usage.model_dump() if completion.usage else None,
+                     latency_seconds=time.perf_counter() - call_started)
 
     extracted_dict = extract_dict_from_response(response)
 
@@ -190,7 +199,8 @@ def closed_cta_single(file_path:str, log_path:str=None, api:str='ollama', model:
 def cluster_type_annotation(file_path:str, columns:list[tuple[str, str]], log_path:str=None, api:str='openrouter', model:str="google/gemini-2.5-flash", 
                             num_samples:int=5, semantic_types:list[str|tuple[str]]=None, inverted_index:dict[str, set[str]]=None,
                             sampling:str='length', context:str=None,
-                            multiple_types:bool=False, whole_cluster:bool = False, temperature:float=0.3) -> tuple[tuple[str, str], int, int]:
+                            multiple_types:bool=False, whole_cluster:bool = False, temperature:float=0.3,
+                            discovery_sampler="baseline", discovery_seed=42) -> tuple[tuple[str, str], int, int]:
     
     client = get_client(api)
 
@@ -204,8 +214,10 @@ def cluster_type_annotation(file_path:str, columns:list[tuple[str, str]], log_pa
     cluster_system_message, cluster_user_message = cluster_type_annotation_prompt(dfs, cols, num_samples=num_samples, semantic_types=semantic_types, 
                                                                                   sampling=sampling,
                                                                                   whole_cluster_samples=whole_cluster, multiple_types=multiple_types,
-                                                                                  inverted_index=inverted_index, context=context)
+                                                                                  inverted_index=inverted_index, context=context, discovery_sampler=discovery_sampler,
+                                                                                  discovery_seed=discovery_seed, column_ids=columns)
 
+    call_started = time.perf_counter()
     completion = client.chat.completions.create(
         model=model,
         temperature=temperature,
@@ -220,6 +232,7 @@ def cluster_type_annotation(file_path:str, columns:list[tuple[str, str]], log_pa
     )
 
     while not completion.choices: # until completion is not None
+                call_started = time.perf_counter()
                 completion = client.chat.completions.create(
                     model=model,
                     temperature=temperature,
@@ -236,7 +249,9 @@ def cluster_type_annotation(file_path:str, columns:list[tuple[str, str]], log_pa
 
     # Log the LLM call
     if log_path:
-        log_llm_call(logpath=log_path, prompt=cluster_user_message, response=response, model=model)
+        log_llm_call(logpath=log_path, prompt=cluster_user_message, response=response, model=model,
+                     usage=completion.usage.model_dump() if completion.usage else None,
+                     latency_seconds=time.perf_counter() - call_started)
 
     extracted_dict = extract_dict_from_response(response)
 
@@ -257,6 +272,7 @@ def judge_column_type(file_path:str, semantic_types:list[str],log_path:str=None,
                                                                         explanation=explanation, sampling=sampling, inverted_index=inverted_index, 
                                                                         num_samples=num_samples, num_rows=num_rows)
 
+    call_started = time.perf_counter()
     completion = client.chat.completions.create(
         model=model,
         temperature=temperature,
@@ -271,6 +287,7 @@ def judge_column_type(file_path:str, semantic_types:list[str],log_path:str=None,
     )
 
     while not completion.choices: # until completion is not None
+                call_started = time.perf_counter()
                 completion = client.chat.completions.create(
                     model=model,
                     temperature=temperature,
@@ -287,7 +304,9 @@ def judge_column_type(file_path:str, semantic_types:list[str],log_path:str=None,
 
     # Log the LLM call
     if log_path:
-        log_llm_call(logpath=log_path, prompt=judge_user_message, response=response, model=model)
+        log_llm_call(logpath=log_path, prompt=judge_user_message, response=response, model=model,
+                     usage=completion.usage.model_dump() if completion.usage else None,
+                     latency_seconds=time.perf_counter() - call_started)
 
     extracted_dict = extract_dict_from_response(response)
 
@@ -301,7 +320,8 @@ def retrieve_seed_types(file_path:str, log_path_ctd:str, clusters:list[list[tupl
                         api_ctd:str='openrouter', model_ctd:str="google/gemini-3-flash",  
                         num_samples:int=10, whole_cluster:bool=True, context:str=None, ccta_refinement:bool=False,
                         logpath_ccta_refinement:str=None, api_ccta_refinement:str=None, model_ccta_refinement:str=None, num_rows:int=None,
-                        sampling:str='length', enforce_types:bool=False, temperature:float=0.3) -> tuple[dict[str, set[str]], dict[str, set[str]], dict[int, list[str]], int, int]: 
+                        sampling:str='length', enforce_types:bool=False, temperature:float=0.3,
+                        discovery_sampler='baseline', discovery_seed=42) -> tuple[dict[str, set[str]], dict[str, set[str]], dict[int, list[str]], int, int]:
       
     inverted_index = dict() # store semantic types associated with each value
     communities_types = dict()
@@ -353,7 +373,8 @@ def retrieve_seed_types(file_path:str, log_path_ctd:str, clusters:list[list[tupl
                 response, input_tokens, output_tokens = \
                 cluster_type_annotation(file_path, community, log_path=log_path_ctd, 
                                         api=api_ctd, model=model_ctd, num_samples=num_samples, whole_cluster=whole_cluster, 
-                                        sampling=sampling, multiple_types=multiple_types, semantic_types=types_to_use, inverted_index=inverted_index, temperature=temperature, context=context)
+                                        sampling=sampling, multiple_types=multiple_types, semantic_types=types_to_use, inverted_index=inverted_index, temperature=temperature, context=context,
+                                        discovery_sampler=discovery_sampler, discovery_seed=discovery_seed)
             total_input_seed += input_tokens
             total_output_seed += output_tokens
         

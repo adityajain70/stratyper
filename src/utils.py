@@ -502,7 +502,7 @@ def log_llm_call(logpath:str, prompt:str, response:str, model:str, **kwargs) -> 
         "response": response
     }
     if kwargs:
-        log_entry.update({"filepath": kwargs["filepath"], "column": kwargs["column"]})
+        log_entry.update(kwargs)
 
     with open(logpath, "a", encoding="utf-8") as f:
         f.write(json.dumps(log_entry, ensure_ascii=False) + "\n")

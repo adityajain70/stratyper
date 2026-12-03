@@ -159,7 +159,8 @@ def test_shared_evidence_and_label_cache_keys(tmp_path):
     assert results['A']['all']['unresolved_judgments']==1
 
 
-def test_cascade_and_cli_cache_guard(tmp_path, monkeypatch):
+@pytest.mark.parametrize('row_mode', ['off', 'representative'])
+def test_cascade_and_cli_cache_guard(tmp_path, monkeypatch, row_mode):
     import os
     import pickle
     from constants import NAN_VALUES
@@ -176,6 +177,7 @@ def test_cascade_and_cli_cache_guard(tmp_path, monkeypatch):
     tree=ast.parse((ROOT/'src/stratyper.py').read_text())
     cls=next(n for n in tree.body if isinstance(n,ast.ClassDef))
     ns=dict(os=os,pd=pd,np=__import__('numpy'),pickle=pickle,json=json,SAMPLERS=SAMPLERS,
+            context_options=__import__('discovery_context').context_options,
             NAN_VALUES=NAN_VALUES,is_numeric_dtype=pd.api.types.is_numeric_dtype,
             retrieve_seed_types=llm.retrieve_seed_types,cluster_type_annotation=llm.cluster_type_annotation,
             suppress_output=contextlib.nullcontext,tqdm=lambda x:x)
@@ -184,14 +186,18 @@ def test_cascade_and_cli_cache_guard(tmp_path, monkeypatch):
                 other_annotations_paths=None,thresholds={'name_clusters':[.99,.9],'value_clusters':[.99,.9]},
                 number_of_samples_ctd=2,number_of_samples_ccta=10,number_of_rows_ccta=3,number_of_rows_judge=10,
                 min_cluster_size=2,sampling_type='length',providers={'ctd':'mock'},models={'ctd':'mock'},
-                temperatures={'ctd':.3},context='most_frequent_5',discovery_sampler='pattern')
+                temperatures={'ctd':.3},context='most_frequent_5',discovery_sampler='pattern',
+                discovery_row_context={'mode':row_mode})
     s=ns['Stratyper'](**kwargs)
     s.clusters_combined={(.99,.99):[[('t.csv','a'),('t.csv','b')]],
                          (.9,.9):[[('t.csv','a'),('t.csv','b')],[('t.csv','c'),('t.csv','d')]]}
     s.column_type_discovery()
     assert len(captured)==2  # initial discovery AND cascade discovery
+    assert all(('Row context (data' in c['messages'][0]['content']) == (row_mode != 'off') for c in captured)
     assert set(s.annotations['stage_1']['t.csv'])=={'a','b','c','d'}
     ns['Stratyper'](**kwargs)  # same settings may resume
+    with pytest.raises(ValueError):
+        ns['Stratyper'](**dict(kwargs,discovery_row_context={'mode':'off' if row_mode!='off' else 'representative'}))
     with pytest.raises(ValueError): ns['Stratyper'](**dict(kwargs,discovery_sampler='controlled_length'))
     legacy=tmp_path/'legacy';legacy.mkdir();(legacy/'annotations_stage_1.pickle').touch()
     with pytest.raises(ValueError): ns['Stratyper'](**dict(kwargs,respath=str(legacy)))

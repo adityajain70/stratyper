@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-03",
+  "base_commit": "d49a7f8",
+  "offline_tests": {
+    "passed": 35,
+    "command": "python -m pytest -q tests",
+    "python": "3.11.17",
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "scope": "real selection/prompt/discovery/cascade bodies with mocked SDK and model imports; runner pilot/full mode mocked integration"
+  },
+  "compilation": "passed",
+  "diff_whitespace": "passed",
+  "default_row_context": {
+    "mode": "representative",
+    "rows": 3,
+    "columns": 4,
+    "cell_chars": 80,
+    "max_bytes": 1600
+  },
+  "full_collection_preflight": [
+    {
+      "collection": "NYC-E",
+      "tables": 373,
+      "columns": 3409,
+      "verified_published_cache_hashes": 3,
+      "column_alignment": "passed"
+    },
+    {
+      "collection": "NYC-CG",
+      "tables": 331,
+      "columns": 3071,
+      "verified_published_cache_hashes": 3,
+      "column_alignment": "passed"
+    }
+  ],
+  "offline_sizing": {
+    "scope": "30 seeded table/column previews per collection, not actual discovery clusters; seed 42",
+    "NYC-E": {
+      "prompts": 30,
+      "rows": 90,
+      "max_added_bytes": 1048,
+      "mean_added_bytes": 827.3666666666667,
+      "empty_prompts": 0,
+      "truncated_cells": 0
+    },
+    "NYC-CG": {
+      "prompts": 30,
+      "rows": 89,
+      "max_added_bytes": 1300,
+      "mean_added_bytes": 861.4333333333333,
+      "empty_prompts": 0,
+      "truncated_cells": 5
+    }
+  },
+  "paid_api_calls": 0,
+  "embedding_recomputations": 0,
+  "not_run": [
+    "live full production dependency/model import",
+    "funded pilot/production CTD/CCTA",
+    "live judge",
+    "effectiveness evaluation",
+    "human audits/statistical intervals"
+  ]
+}

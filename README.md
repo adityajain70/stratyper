@@ -150,3 +150,7 @@ Datasets and corresponding metadata can be found in [Google Drive](https://drive
 ## Pattern-aware discovery sampling (S1)
 
 See [the partner handoff](experiments/pattern-sampling/HANDOFF.md) for the discovery-only pattern sampler, controlled length/random comparisons, offline checks, saved-embedding reuse, and funded run/evaluation commands. No paid experimental outcomes are claimed in this implementation.
+
+## Row-context discovery enrichment (C1)
+
+See [the Modification 2 partner handoff](experiments/row-context/HANDOFF.md) for bounded discovery-only row evidence, independent baseline comparisons, cached-embedding reuse, offline previews, small pilots, and persistent API-call caps. Row context is off by default.

@@ -1,3 +1,4 @@
+from discovery_context import context_options
 from discovery_sampling import SAMPLERS
 import argparse
 import os
@@ -21,11 +22,13 @@ class Stratyper:
                  number_of_samples_ctd: int, number_of_samples_ccta: int,number_of_rows_ccta: int, number_of_rows_judge:int,
                  min_cluster_size: int, sampling_type: str, providers: dict[str, str], models: dict[str, str], 
                  temperatures: dict[str, float], context:str, ccta_refinement: bool = False,
-                 discovery_sampler: str = "baseline", discovery_seed: int = 42):
+                 discovery_sampler: str = "baseline", discovery_seed: int = 42,
+                 discovery_row_context: dict = None):
         if discovery_sampler not in SAMPLERS:
             raise ValueError(f'Unknown discovery sampler: {discovery_sampler}')
         if number_of_samples_ctd < 0:
             raise ValueError('number_of_samples_ctd must be nonnegative')
+        self.discovery_row_context = context_options(discovery_row_context)
         self.discovery_sampler = discovery_sampler
         self.discovery_seed = discovery_seed
         self.dataset_path= dataset_path
@@ -60,14 +63,16 @@ class Stratyper:
         sampling_path = os.path.join(self.respath, 'discovery_sampling.json')
         sampling_config = dict(sampler=discovery_sampler, seed=discovery_seed,
                                budget=number_of_samples_ctd, legacy_sampling=sampling_type)
+        if self.discovery_row_context['mode'] != 'off':
+            sampling_config['row_context'] = self.discovery_row_context
         if os.path.exists(sampling_path):
             with open(sampling_path) as file:
                 if json.load(file) != sampling_config:
                     raise ValueError('Discovery settings changed; use a fresh results_path')
         else:
             existing = set(os.listdir(self.respath))
-            if discovery_sampler != 'baseline' and existing - {'run_manifest.json'}:
-                raise ValueError('Controlled sampling requires a fresh results_path')
+            if (discovery_sampler != 'baseline' or self.discovery_row_context['mode'] != 'off') and existing - {'run_manifest.json'}:
+                raise ValueError('Changed discovery evidence requires a fresh results_path')
             # Preserve compatibility with unmarked historical baseline outputs.
             if not existing or existing == {'run_manifest.json'}:
                 with open(sampling_path, 'w') as file:
@@ -237,7 +242,8 @@ class Stratyper:
                                     num_samples=self.number_of_samples_ctd, temperature=self.temperatures['ctd'], context=self.context, 
                                     num_rows=self.number_of_rows_ccta, ccta_refinement=self.ccta_refinement, logpath_ccta_refinement=logpath_ccta_refinement, 
                                     api_ccta_refinement=api_ccta_refinement, model_ccta_refinement=model_ccta_refinement,
-                                    discovery_sampler=self.discovery_sampler, discovery_seed=self.discovery_seed)
+                                    discovery_sampler=self.discovery_sampler, discovery_seed=self.discovery_seed,
+                                    row_context=self.discovery_row_context)
         else:
 
             
@@ -253,7 +259,8 @@ class Stratyper:
                                 num_samples=self.number_of_samples_ctd, temperature=self.temperatures['ctd'], context=self.context, 
                                 num_rows=self.number_of_rows_ccta, ccta_refinement=self.ccta_refinement, logpath_ccta_refinement=logpath_ccta_refinement, 
                                 api_ccta_refinement=api_ccta_refinement, model_ccta_refinement=model_ccta_refinement,
-                                    discovery_sampler=self.discovery_sampler, discovery_seed=self.discovery_seed)
+                                    discovery_sampler=self.discovery_sampler, discovery_seed=self.discovery_seed,
+                                    row_context=self.discovery_row_context)
 
 
             for name_threshold, value_threshold in zip(self.thresholds['name_clusters'][1:], self.thresholds['value_clusters'][1:]):
@@ -380,7 +387,8 @@ class Stratyper:
                                                                 api=self.providers['ctd'], model=self.models['ctd'], num_samples=self.number_of_samples_ctd, whole_cluster=True, 
                                                                 sampling=self.sampling_type, multiple_types=multiple_types, semantic_types=types_to_use,
                                                                 inverted_index=inverted_index, temperature=self.temperatures['ctd'], context=self.context,
-                                                                discovery_sampler=self.discovery_sampler, discovery_seed=self.discovery_seed)
+                                                                discovery_sampler=self.discovery_sampler, discovery_seed=self.discovery_seed,
+                                                                row_context=self.discovery_row_context)
                         total_input_tokens += input_tokens
                         total_output_tokens += output_tokens
                     answer = response['answer']
@@ -980,7 +988,8 @@ if __name__ == "__main__":
                           number_of_samples_ccta=config['number_of_samples_ccta'], number_of_rows_ccta=config['number_of_rows_ccta'], 
                           number_of_rows_judge=config['number_of_samples_judge'], min_cluster_size=config['min_cluster_size'], 
                           sampling_type=config['sampling_type'], context=config['context'], ccta_refinement=config.get('ccta_refinement', False),
-                          discovery_sampler=config.get('discovery_sampler', 'baseline'), discovery_seed=config.get('random_seed', 42))
+                          discovery_sampler=config.get('discovery_sampler', 'baseline'), discovery_seed=config.get('random_seed', 42),
+                          discovery_row_context=config.get('discovery_row_context'))
     
     if args.print_progress:
         print('Computing Metadata, Content and Seed Clusters...')

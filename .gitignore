@@ -7,3 +7,8 @@ __pycache__/
 experiments/pattern-sampling/runs/
 experiments/pattern-sampling/evaluation/
 experiments/pattern-sampling/local-config/
+
+# C1 production/pilot artifacts and local evidence
+experiments/row-context/runs/
+experiments/row-context/evaluation/
+experiments/row-context/local-config/

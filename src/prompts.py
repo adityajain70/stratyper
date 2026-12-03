@@ -1,3 +1,4 @@
+from discovery_context import build_row_context
 from discovery_sampling import discovery_values_to_text
 from utils import df_to_text, sample_values_to_text
 import pandas as pd
@@ -6,7 +7,8 @@ from collections import Counter
 def cluster_type_annotation_prompt(dfs:list[pd.DataFrame], cols:list[str], num_samples:int=5, semantic_types:list[str|tuple[str]]=None, 
                                    sampling:str='length', whole_cluster_samples:bool=False, multiple_types:bool=False, context:str=None,
                                    inverted_index:dict[str, set[str]]=None, discovery_sampler="baseline",
-                                   discovery_seed=42, column_ids=None) -> tuple[str, str]:
+                                   discovery_seed=42, column_ids=None, row_context=None,
+                                   row_context_audit=None) -> tuple[str, str]:
     def sample_discovery(sample_dfs, sample_cols, ids):
         if discovery_sampler == 'baseline':
             return sample_values_to_text(sample_dfs, sample_cols, sampling, inverted_index, num_samples)
@@ -80,6 +82,11 @@ Your task is to identify {plurality_user_message} the data within a group of col
 
     if context and context_content_message:
         user_message += context_content_message
+
+    row_text, row_audit = build_row_context(dfs, cols, column_ids, row_context, discovery_seed)
+    user_message += row_text
+    if row_context_audit is not None:
+        row_context_audit.update(row_audit)
 
     if semantic_types:
         user_message += f"\n\nPossible Semantic Types: {' | '.join(list(set(semantic_types)))}"

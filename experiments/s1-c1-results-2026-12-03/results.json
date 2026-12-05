@@ -1,0 +1,1367 @@
+{
+  "date": "2026-12-03",
+  "code_branch": "codex/row-context-discovery",
+  "code_commit": "f9acfbabfe0824769b65b6cf207e543075760f49",
+  "seed": 42,
+  "models": {
+    "ctd": "gpt-4.1-2025-04-14",
+    "ccta": "gpt-4.1-mini-2025-04-14",
+    "judge": "gpt-4.1-mini-2025-04-14",
+    "embedding": "sentence-transformers/paraphrase-mpnet-base-v2 (cached from 2026-11-22)"
+  },
+  "collections": {
+    "NYC-E": {
+      "dataset_hash": "d109d8b9e7d1eb7e7891c7ce1b7c0d891fb17f410191d3e877b09f6281dcf068",
+      "judge_model": "gpt-4.1-mini-2025-04-14",
+      "judge_summary": {
+        "unique_label_pairs": 14466,
+        "resolved_pairs": 14466,
+        "unresolved_pairs": 0,
+        "total_judge_attempts": 14520,
+        "judge_input_tokens": 9800257,
+        "judge_output_tokens": 101262,
+        "unresolved_details": []
+      },
+      "metrics": {
+        "B0": {
+          "all": {
+            "eligible_columns": 3409,
+            "annotated_columns": 2876,
+            "predicted_labels": 3604,
+            "correct_labels": 2917,
+            "unresolved_judgments": 0,
+            "coverage": 0.8436491639777061,
+            "precision_micro_lower": 0.8093784683684795,
+            "precision_micro_upper": 0.8093784683684795,
+            "precision_macro_lower": 0.8637931319954965,
+            "precision_macro_upper": 0.8637931319954965,
+            "hit_rate_all_lower": 0.7688471692578469,
+            "hit_rate_all_upper": 0.7688471692578469,
+            "hit_rate_annotated_lower": 0.9113351877607788,
+            "hit_rate_annotated_upper": 0.9113351877607788,
+            "unique_types": 335
+          },
+          "numeric": {
+            "eligible_columns": 1978,
+            "annotated_columns": 1548,
+            "predicted_labels": 1579,
+            "correct_labels": 1375,
+            "unresolved_judgments": 0,
+            "coverage": 0.782608695652174,
+            "precision_micro_lower": 0.8708043065231159,
+            "precision_micro_upper": 0.8708043065231159,
+            "precision_macro_lower": 0.8775839793281653,
+            "precision_macro_upper": 0.8775839793281653,
+            "hit_rate_all_lower": 0.6941354903943378,
+            "hit_rate_all_upper": 0.6941354903943378,
+            "hit_rate_annotated_lower": 0.8869509043927648,
+            "hit_rate_annotated_upper": 0.8869509043927648,
+            "unique_types": 222
+          },
+          "textual": {
+            "eligible_columns": 1431,
+            "annotated_columns": 1328,
+            "predicted_labels": 2025,
+            "correct_labels": 1542,
+            "unresolved_judgments": 0,
+            "coverage": 0.9280223619846262,
+            "precision_micro_lower": 0.7614814814814815,
+            "precision_micro_upper": 0.7614814814814815,
+            "precision_macro_lower": 0.8477176563396442,
+            "precision_macro_upper": 0.8477176563396442,
+            "hit_rate_all_lower": 0.8721174004192872,
+            "hit_rate_all_upper": 0.8721174004192872,
+            "hit_rate_annotated_lower": 0.9397590361445783,
+            "hit_rate_annotated_upper": 0.9397590361445783,
+            "unique_types": 125
+          }
+        },
+        "B0_budget": {
+          "all": {
+            "eligible_columns": 3409,
+            "annotated_columns": 2853,
+            "predicted_labels": 3734,
+            "correct_labels": 3017,
+            "unresolved_judgments": 0,
+            "coverage": 0.8369023173951305,
+            "precision_micro_lower": 0.807980717728977,
+            "precision_micro_upper": 0.807980717728977,
+            "precision_macro_lower": 0.8671139819404804,
+            "precision_macro_upper": 0.8671139819404804,
+            "hit_rate_all_lower": 0.7679671457905544,
+            "hit_rate_all_upper": 0.7679671457905544,
+            "hit_rate_annotated_lower": 0.9176305643182615,
+            "hit_rate_annotated_upper": 0.9176305643182615,
+            "unique_types": 329
+          },
+          "numeric": {
+            "eligible_columns": 1978,
+            "annotated_columns": 1528,
+            "predicted_labels": 1575,
+            "correct_labels": 1335,
+            "unresolved_judgments": 0,
+            "coverage": 0.7724974721941354,
+            "precision_micro_lower": 0.8476190476190476,
+            "precision_micro_upper": 0.8476190476190476,
+            "precision_macro_lower": 0.8599476439790575,
+            "precision_macro_upper": 0.8599476439790575,
+            "hit_rate_all_lower": 0.6739130434782609,
+            "hit_rate_all_upper": 0.6739130434782609,
+            "hit_rate_annotated_lower": 0.8723821989528796,
+            "hit_rate_annotated_upper": 0.8723821989528796,
+            "unique_types": 207
+          },
+          "textual": {
+            "eligible_columns": 1431,
+            "annotated_columns": 1325,
+            "predicted_labels": 2159,
+            "correct_labels": 1682,
+            "unresolved_judgments": 0,
+            "coverage": 0.9259259259259259,
+            "precision_micro_lower": 0.779064381658175,
+            "precision_micro_upper": 0.779064381658175,
+            "precision_macro_lower": 0.8753782569631626,
+            "precision_macro_upper": 0.8753782569631626,
+            "hit_rate_all_lower": 0.8979734451432565,
+            "hit_rate_all_upper": 0.8979734451432565,
+            "hit_rate_annotated_lower": 0.969811320754717,
+            "hit_rate_annotated_upper": 0.969811320754717,
+            "unique_types": 132
+          }
+        },
+        "R1_budget": {
+          "all": {
+            "eligible_columns": 3409,
+            "annotated_columns": 2891,
+            "predicted_labels": 3517,
+            "correct_labels": 3025,
+            "unresolved_judgments": 0,
+            "coverage": 0.8480492813141683,
+            "precision_micro_lower": 0.8601080466306511,
+            "precision_micro_upper": 0.8601080466306511,
+            "precision_macro_lower": 0.9025567854260348,
+            "precision_macro_upper": 0.9025567854260348,
+            "hit_rate_all_lower": 0.7914344382516867,
+            "hit_rate_all_upper": 0.7914344382516867,
+            "hit_rate_annotated_lower": 0.9332410930473884,
+            "hit_rate_annotated_upper": 0.9332410930473884,
+            "unique_types": 346
+          },
+          "numeric": {
+            "eligible_columns": 1978,
+            "annotated_columns": 1568,
+            "predicted_labels": 1596,
+            "correct_labels": 1420,
+            "unresolved_judgments": 0,
+            "coverage": 0.7927199191102123,
+            "precision_micro_lower": 0.8897243107769424,
+            "precision_micro_upper": 0.8897243107769424,
+            "precision_macro_lower": 0.8954081632653061,
+            "precision_macro_upper": 0.8954081632653061,
+            "hit_rate_all_lower": 0.7158746208291203,
+            "hit_rate_all_upper": 0.7158746208291203,
+            "hit_rate_annotated_lower": 0.9030612244897959,
+            "hit_rate_annotated_upper": 0.9030612244897959,
+            "unique_types": 222
+          },
+          "textual": {
+            "eligible_columns": 1431,
+            "annotated_columns": 1323,
+            "predicted_labels": 1921,
+            "correct_labels": 1605,
+            "unresolved_judgments": 0,
+            "coverage": 0.9245283018867925,
+            "precision_micro_lower": 0.8355023425299323,
+            "precision_micro_upper": 0.8355023425299323,
+            "precision_macro_lower": 0.9110292265054171,
+            "precision_macro_upper": 0.9110292265054171,
+            "hit_rate_all_lower": 0.8958770090845563,
+            "hit_rate_all_upper": 0.8958770090845563,
+            "hit_rate_annotated_lower": 0.9690098261526833,
+            "hit_rate_annotated_upper": 0.9690098261526833,
+            "unique_types": 137
+          }
+        },
+        "S1_budget": {
+          "all": {
+            "eligible_columns": 3409,
+            "annotated_columns": 2876,
+            "predicted_labels": 3686,
+            "correct_labels": 3067,
+            "unresolved_judgments": 0,
+            "coverage": 0.8436491639777061,
+            "precision_micro_lower": 0.832067281606077,
+            "precision_micro_upper": 0.832067281606077,
+            "precision_macro_lower": 0.8741961388171402,
+            "precision_macro_upper": 0.8741961388171402,
+            "hit_rate_all_lower": 0.77471399237313,
+            "hit_rate_all_upper": 0.77471399237313,
+            "hit_rate_annotated_lower": 0.9182892906815021,
+            "hit_rate_annotated_upper": 0.9182892906815021,
+            "unique_types": 343
+          },
+          "numeric": {
+            "eligible_columns": 1978,
+            "annotated_columns": 1557,
+            "predicted_labels": 1601,
+            "correct_labels": 1374,
+            "unresolved_judgments": 0,
+            "coverage": 0.7871587462082912,
+            "precision_micro_lower": 0.858213616489694,
+            "precision_micro_upper": 0.858213616489694,
+            "precision_macro_lower": 0.8680154142581888,
+            "precision_macro_upper": 0.8680154142581888,
+            "hit_rate_all_lower": 0.6931243680485338,
+            "hit_rate_all_upper": 0.6931243680485338,
+            "hit_rate_annotated_lower": 0.8805394990366089,
+            "hit_rate_annotated_upper": 0.8805394990366089,
+            "unique_types": 209
+          },
+          "textual": {
+            "eligible_columns": 1431,
+            "annotated_columns": 1319,
+            "predicted_labels": 2085,
+            "correct_labels": 1693,
+            "unresolved_judgments": 0,
+            "coverage": 0.9217330538085255,
+            "precision_micro_lower": 0.8119904076738609,
+            "precision_micro_upper": 0.8119904076738609,
+            "precision_macro_lower": 0.8814921116285787,
+            "precision_macro_upper": 0.8814921116285787,
+            "hit_rate_all_lower": 0.8874912648497554,
+            "hit_rate_all_upper": 0.8874912648497554,
+            "hit_rate_annotated_lower": 0.9628506444275967,
+            "hit_rate_annotated_upper": 0.9628506444275967,
+            "unique_types": 145
+          }
+        },
+        "C1": {
+          "all": {
+            "eligible_columns": 3409,
+            "annotated_columns": 2874,
+            "predicted_labels": 3487,
+            "correct_labels": 2900,
+            "unresolved_judgments": 0,
+            "coverage": 0.8430624816661778,
+            "precision_micro_lower": 0.8316604531115572,
+            "precision_micro_upper": 0.8316604531115572,
+            "precision_macro_lower": 0.8880712131755973,
+            "precision_macro_upper": 0.8880712131755973,
+            "hit_rate_all_lower": 0.7899677324728659,
+            "hit_rate_all_upper": 0.7899677324728659,
+            "hit_rate_annotated_lower": 0.9370215727209464,
+            "hit_rate_annotated_upper": 0.9370215727209464,
+            "unique_types": 290
+          },
+          "numeric": {
+            "eligible_columns": 1978,
+            "annotated_columns": 1552,
+            "predicted_labels": 1573,
+            "correct_labels": 1396,
+            "unresolved_judgments": 0,
+            "coverage": 0.7846309403437816,
+            "precision_micro_lower": 0.8874761602034329,
+            "precision_micro_upper": 0.8874761602034329,
+            "precision_macro_lower": 0.8931486254295533,
+            "precision_macro_upper": 0.8931486254295533,
+            "hit_rate_all_lower": 0.7042467138523761,
+            "hit_rate_all_upper": 0.7042467138523761,
+            "hit_rate_annotated_lower": 0.8975515463917526,
+            "hit_rate_annotated_upper": 0.8975515463917526,
+            "unique_types": 178
+          },
+          "textual": {
+            "eligible_columns": 1431,
+            "annotated_columns": 1322,
+            "predicted_labels": 1914,
+            "correct_labels": 1504,
+            "unresolved_judgments": 0,
+            "coverage": 0.9238294898672257,
+            "precision_micro_lower": 0.7857889237199582,
+            "precision_micro_upper": 0.7857889237199582,
+            "precision_macro_lower": 0.8821104387291983,
+            "precision_macro_upper": 0.8821104387291983,
+            "hit_rate_all_lower": 0.9084556254367575,
+            "hit_rate_all_upper": 0.9084556254367575,
+            "hit_rate_annotated_lower": 0.983358547655068,
+            "hit_rate_annotated_upper": 0.983358547655068,
+            "unique_types": 124
+          }
+        }
+      },
+      "runs": {
+        "B0": {
+          "status": {
+            "state": "completed",
+            "complete": true,
+            "scope": "full_collection",
+            "phase": null
+          },
+          "usage": {
+            "by_log_and_model": {
+              "logs_ctd.jsonl/gpt-4.1-2025-04-14": {
+                "logged_responses": 1249,
+                "missing_usage": 0,
+                "input_tokens": 1235790,
+                "output_tokens": 20633,
+                "cached_input_tokens": 0,
+                "response_seconds": 975.3868690398522
+              },
+              "logs_stage_1_ccta.jsonl/gpt-4.1-mini-2025-04-14": {
+                "logged_responses": 582,
+                "missing_usage": 0,
+                "input_tokens": 364089,
+                "output_tokens": 9007,
+                "cached_input_tokens": 0,
+                "response_seconds": 513.5280863954686
+              },
+              "logs_stage_2_ccta.jsonl/gpt-4.1-mini-2025-04-14": {
+                "logged_responses": 750,
+                "missing_usage": 0,
+                "input_tokens": 485665,
+                "output_tokens": 14069,
+                "cached_input_tokens": 0,
+                "response_seconds": 726.1493782182224
+              }
+            },
+            "production_usd": null,
+            "limitations": "Successful responses only. SDK retries, failed requests and provider billing must be reconciled externally. Use execution-date prices. Judge is separate."
+          },
+          "phase_timings": [
+            {
+              "phase": "cluster_warm_cache",
+              "seconds": 8.618525471072644,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "discovery",
+              "seconds": 977.9611017722636,
+              "status": "interrupted_or_failed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "cluster_warm_cache",
+              "seconds": 6.4016052931547165,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "discovery",
+              "seconds": 1276.9933444340713,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "annotation",
+              "seconds": 823.1862867288291,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "combine",
+              "seconds": 0.009601342026144266,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            }
+          ],
+          "completed_wall_seconds": 2115.209363269154
+        },
+        "B0_budget": {
+          "status": {
+            "state": "completed",
+            "complete": true,
+            "scope": "full_collection",
+            "phase": null
+          },
+          "usage": {
+            "by_log_and_model": {
+              "logs_ctd.jsonl/gpt-4.1-2025-04-14": {
+                "logged_responses": 711,
+                "missing_usage": 0,
+                "input_tokens": 719315,
+                "output_tokens": 11515,
+                "cached_input_tokens": 0,
+                "response_seconds": 475.28690300602466
+              },
+              "logs_stage_1_ccta.jsonl/gpt-4.1-mini-2025-04-14": {
+                "logged_responses": 369,
+                "missing_usage": 0,
+                "input_tokens": 230657,
+                "output_tokens": 5713,
+                "cached_input_tokens": 0,
+                "response_seconds": 302.8652688525617
+              },
+              "logs_stage_2_ccta.jsonl/gpt-4.1-mini-2025-04-14": {
+                "logged_responses": 777,
+                "missing_usage": 0,
+                "input_tokens": 502182,
+                "output_tokens": 13042,
+                "cached_input_tokens": 0,
+                "response_seconds": 629.9576234249398
+              }
+            },
+            "production_usd": null,
+            "limitations": "Successful responses only. SDK retries, failed requests and provider billing must be reconciled externally. Use execution-date prices. Judge is separate."
+          },
+          "phase_timings": [
+            {
+              "phase": "cluster_warm_cache",
+              "seconds": 6.57682543201372,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "discovery",
+              "seconds": 1182.7985365940258,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "annotation",
+              "seconds": 731.6512154829688,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "combine",
+              "seconds": 0.010254727210849524,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            }
+          ],
+          "completed_wall_seconds": 1921.0368322362192
+        },
+        "R1_budget": {
+          "status": {
+            "state": "completed",
+            "complete": true,
+            "scope": "full_collection",
+            "phase": null
+          },
+          "usage": {
+            "by_log_and_model": {
+              "logs_ctd.jsonl/gpt-4.1-2025-04-14": {
+                "logged_responses": 698,
+                "missing_usage": 0,
+                "input_tokens": 754916,
+                "output_tokens": 11499,
+                "cached_input_tokens": 0,
+                "response_seconds": 454.95737491641194
+              },
+              "logs_stage_1_ccta.jsonl/gpt-4.1-mini-2025-04-14": {
+                "logged_responses": 365,
+                "missing_usage": 0,
+                "input_tokens": 228663,
+                "output_tokens": 5822,
+                "cached_input_tokens": 0,
+                "response_seconds": 260.5936135384254
+              },
+              "logs_stage_2_ccta.jsonl/gpt-4.1-mini-2025-04-14": {
+                "logged_responses": 737,
+                "missing_usage": 0,
+                "input_tokens": 482675,
+                "output_tokens": 13487,
+                "cached_input_tokens": 0,
+                "response_seconds": 585.0715215126984
+              }
+            },
+            "production_usd": null,
+            "limitations": "Successful responses only. SDK retries, failed requests and provider billing must be reconciled externally. Use execution-date prices. Judge is separate."
+          },
+          "phase_timings": [
+            {
+              "phase": "cluster_warm_cache",
+              "seconds": 8.171349550131708,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "discovery",
+              "seconds": 1135.7685200842097,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "annotation",
+              "seconds": 679.4391919150949,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "combine",
+              "seconds": 0.008835469838231802,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            }
+          ],
+          "completed_wall_seconds": 1823.3878970192745
+        },
+        "S1_budget": {
+          "status": {
+            "state": "completed",
+            "complete": true,
+            "scope": "full_collection",
+            "phase": null
+          },
+          "usage": {
+            "by_log_and_model": {
+              "logs_ctd.jsonl/gpt-4.1-2025-04-14": {
+                "logged_responses": 697,
+                "missing_usage": 0,
+                "input_tokens": 767155,
+                "output_tokens": 12297,
+                "cached_input_tokens": 0,
+                "response_seconds": 449.27866004640236
+              },
+              "logs_stage_1_ccta.jsonl/gpt-4.1-mini-2025-04-14": {
+                "logged_responses": 363,
+                "missing_usage": 0,
+                "input_tokens": 227492,
+                "output_tokens": 5757,
+                "cached_input_tokens": 0,
+                "response_seconds": 280.81285940110683
+              },
+              "logs_stage_2_ccta.jsonl/gpt-4.1-mini-2025-04-14": {
+                "logged_responses": 759,
+                "missing_usage": 0,
+                "input_tokens": 501308,
+                "output_tokens": 14522,
+                "cached_input_tokens": 0,
+                "response_seconds": 616.6553539563902
+              }
+            },
+            "production_usd": null,
+            "limitations": "Successful responses only. SDK retries, failed requests and provider billing must be reconciled externally. Use execution-date prices. Judge is separate."
+          },
+          "phase_timings": [
+            {
+              "phase": "cluster_warm_cache",
+              "seconds": 7.4935823967680335,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "discovery",
+              "seconds": 1127.5206810282543,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "annotation",
+              "seconds": 718.9197900672443,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "combine",
+              "seconds": 0.006810926832258701,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            }
+          ],
+          "completed_wall_seconds": 1853.940864419099
+        },
+        "C1": {
+          "status": {
+            "state": "completed",
+            "complete": true,
+            "scope": "full_collection",
+            "phase": null
+          },
+          "usage": {
+            "source": "guarded API ledger; successful-response logs excluded to avoid double counting",
+            "by_phase_and_model": {
+              "discovery/gpt-4.1-2025-04-14": {
+                "reserved_requests": 684,
+                "returned_responses": 684,
+                "failed_requests": 0,
+                "unresolved_requests": 0,
+                "missing_usage": 0,
+                "input_tokens": 861547,
+                "output_tokens": 12823,
+                "cached_input_tokens": 0
+              },
+              "discovery/gpt-4.1-mini-2025-04-14": {
+                "reserved_requests": 360,
+                "returned_responses": 360,
+                "failed_requests": 0,
+                "unresolved_requests": 0,
+                "missing_usage": 0,
+                "input_tokens": 225533,
+                "output_tokens": 6494,
+                "cached_input_tokens": 0
+              },
+              "annotation/gpt-4.1-mini-2025-04-14": {
+                "reserved_requests": 673,
+                "returned_responses": 673,
+                "failed_requests": 0,
+                "unresolved_requests": 0,
+                "missing_usage": 0,
+                "input_tokens": 437468,
+                "output_tokens": 13555,
+                "cached_input_tokens": 0
+              }
+            },
+            "production_usd": null,
+            "limitations": "Failed/unresolved requests may be billable without recorded usage. Reconcile provider billing and execution-date prices. Judge is separate."
+          },
+          "phase_timings": [
+            {
+              "phase": "cluster_warm_cache",
+              "seconds": 6.0231200023554265,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "discovery",
+              "seconds": 1321.8802308309823,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "annotation",
+              "seconds": 692.8599521829747,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "combine",
+              "seconds": 0.008355265948921442,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            }
+          ],
+          "completed_wall_seconds": 2020.7716582822613
+        }
+      }
+    },
+    "NYC-CG": {
+      "dataset_hash": "b366a7ed674f664378ddd76221836b3961999d2a319428e9582eaf1b39e45e2a",
+      "judge_model": "gpt-4.1-mini-2025-04-14",
+      "judge_summary": {
+        "unique_label_pairs": 10534,
+        "resolved_pairs": 10530,
+        "unresolved_pairs": 4,
+        "total_judge_attempts": 10554,
+        "judge_input_tokens": 14901035,
+        "judge_output_tokens": 73710,
+        "unresolved_details": [
+          {
+            "column": [
+              "DSNY_Sections.csv",
+              "multipolygon"
+            ],
+            "label": "GeoJSON MultiPolygon geometry",
+            "error": "Error code: 500 - {'error': {'message': 'The server had an error while processing your request. Sorry about that!', 'type': 'server_error', 'param': None, 'code': None}}"
+          },
+          {
+            "column": [
+              "DSNY_Sections.csv",
+              "multipolygon"
+            ],
+            "label": "Proposed: Geographic MultiPolygon geometry (GeoJSON format)",
+            "error": "Error code: 500 - {'error': {'message': 'The server had an error while processing your request. Sorry about that!', 'type': 'server_error', 'param': None, 'code': None}}"
+          },
+          {
+            "column": [
+              "DSNY_Sections.csv",
+              "multipolygon"
+            ],
+            "label": "Geospatial MultiPolygon Geometry",
+            "error": "Error code: 500 - {'error': {'message': 'The server had an error while processing your request. Sorry about that!', 'type': 'server_error', 'param': None, 'code': None}}"
+          },
+          {
+            "column": [
+              "DSNY_Sections.csv",
+              "multipolygon"
+            ],
+            "label": "GeoJSON MultiPolygon Geometry",
+            "error": "Error code: 500 - {'error': {'message': 'The server had an error while processing your request. Sorry about that!', 'type': 'server_error', 'param': None, 'code': None}}"
+          }
+        ]
+      },
+      "metrics": {
+        "B0": {
+          "all": {
+            "eligible_columns": 3071,
+            "annotated_columns": 1955,
+            "predicted_labels": 2721,
+            "correct_labels": 1797,
+            "unresolved_judgments": 1,
+            "coverage": 0.6366004558775643,
+            "precision_micro_lower": 0.6604189636163176,
+            "precision_micro_upper": 0.6607864755604557,
+            "precision_macro_lower": 0.7753330897576423,
+            "precision_macro_upper": 0.7758445987090489,
+            "hit_rate_all_lower": 0.5392380332139368,
+            "hit_rate_all_upper": 0.5395636600455878,
+            "hit_rate_annotated_lower": 0.8470588235294118,
+            "hit_rate_annotated_upper": 0.8475703324808184,
+            "unique_types": 235
+          },
+          "numeric": {
+            "eligible_columns": 1382,
+            "annotated_columns": 733,
+            "predicted_labels": 770,
+            "correct_labels": 641,
+            "unresolved_judgments": 0,
+            "coverage": 0.5303907380607815,
+            "precision_micro_lower": 0.8324675324675325,
+            "precision_micro_upper": 0.8324675324675325,
+            "precision_macro_lower": 0.86343792633015,
+            "precision_macro_upper": 0.86343792633015,
+            "hit_rate_all_lower": 0.46237337192474676,
+            "hit_rate_all_upper": 0.46237337192474676,
+            "hit_rate_annotated_lower": 0.8717598908594816,
+            "hit_rate_annotated_upper": 0.8717598908594816,
+            "unique_types": 81
+          },
+          "textual": {
+            "eligible_columns": 1689,
+            "annotated_columns": 1222,
+            "predicted_labels": 1951,
+            "correct_labels": 1156,
+            "unresolved_judgments": 1,
+            "coverage": 0.7235050325636472,
+            "precision_micro_lower": 0.592516658124039,
+            "precision_micro_upper": 0.593029215786776,
+            "precision_macro_lower": 0.7224846075909905,
+            "precision_macro_upper": 0.7233029381965552,
+            "hit_rate_all_lower": 0.6021314387211367,
+            "hit_rate_all_upper": 0.6027235050325637,
+            "hit_rate_annotated_lower": 0.8322422258592471,
+            "hit_rate_annotated_upper": 0.8330605564648118,
+            "unique_types": 179
+          }
+        },
+        "B0_budget": {
+          "all": {
+            "eligible_columns": 3071,
+            "annotated_columns": 1968,
+            "predicted_labels": 2378,
+            "correct_labels": 1824,
+            "unresolved_judgments": 1,
+            "coverage": 0.6408336046890264,
+            "precision_micro_lower": 0.767031118587048,
+            "precision_micro_upper": 0.7674516400336417,
+            "precision_macro_lower": 0.8224254742547426,
+            "precision_macro_upper": 0.8229336043360433,
+            "hit_rate_all_lower": 0.5571475089547379,
+            "hit_rate_all_upper": 0.5574731357863888,
+            "hit_rate_annotated_lower": 0.869410569105691,
+            "hit_rate_annotated_upper": 0.8699186991869918,
+            "unique_types": 211
+          },
+          "numeric": {
+            "eligible_columns": 1382,
+            "annotated_columns": 747,
+            "predicted_labels": 759,
+            "correct_labels": 645,
+            "unresolved_judgments": 0,
+            "coverage": 0.540520984081042,
+            "precision_micro_lower": 0.849802371541502,
+            "precision_micro_upper": 0.849802371541502,
+            "precision_macro_lower": 0.856760374832664,
+            "precision_macro_upper": 0.856760374832664,
+            "hit_rate_all_lower": 0.4667149059334298,
+            "hit_rate_all_upper": 0.4667149059334298,
+            "hit_rate_annotated_lower": 0.8634538152610441,
+            "hit_rate_annotated_upper": 0.8634538152610441,
+            "unique_types": 77
+          },
+          "textual": {
+            "eligible_columns": 1689,
+            "annotated_columns": 1221,
+            "predicted_labels": 1619,
+            "correct_labels": 1179,
+            "unresolved_judgments": 1,
+            "coverage": 0.7229129662522202,
+            "precision_micro_lower": 0.7282273008029648,
+            "precision_micro_upper": 0.7288449660284126,
+            "precision_macro_lower": 0.8014196014196014,
+            "precision_macro_upper": 0.8022386022386022,
+            "hit_rate_all_lower": 0.6311426879810539,
+            "hit_rate_all_upper": 0.6317347542924807,
+            "hit_rate_annotated_lower": 0.8730548730548731,
+            "hit_rate_annotated_upper": 0.8738738738738738,
+            "unique_types": 160
+          }
+        },
+        "R1_budget": {
+          "all": {
+            "eligible_columns": 3071,
+            "annotated_columns": 1927,
+            "predicted_labels": 2338,
+            "correct_labels": 1764,
+            "unresolved_judgments": 1,
+            "coverage": 0.6274829045913384,
+            "precision_micro_lower": 0.7544910179640718,
+            "precision_micro_upper": 0.7549187339606501,
+            "precision_macro_lower": 0.8087701089776855,
+            "precision_macro_upper": 0.8092890503373119,
+            "hit_rate_all_lower": 0.5343536307391729,
+            "hit_rate_all_upper": 0.5346792575708238,
+            "hit_rate_annotated_lower": 0.8515827711468604,
+            "hit_rate_annotated_upper": 0.8521017125064868,
+            "unique_types": 224
+          },
+          "numeric": {
+            "eligible_columns": 1382,
+            "annotated_columns": 716,
+            "predicted_labels": 734,
+            "correct_labels": 603,
+            "unresolved_judgments": 0,
+            "coverage": 0.5180897250361794,
+            "precision_micro_lower": 0.8215258855585831,
+            "precision_micro_upper": 0.8215258855585831,
+            "precision_macro_lower": 0.8326350093109869,
+            "precision_macro_upper": 0.8326350093109869,
+            "hit_rate_all_lower": 0.4363241678726483,
+            "hit_rate_all_upper": 0.4363241678726483,
+            "hit_rate_annotated_lower": 0.8421787709497207,
+            "hit_rate_annotated_upper": 0.8421787709497207,
+            "unique_types": 88
+          },
+          "textual": {
+            "eligible_columns": 1689,
+            "annotated_columns": 1211,
+            "predicted_labels": 1604,
+            "correct_labels": 1161,
+            "unresolved_judgments": 1,
+            "coverage": 0.7169923031379515,
+            "precision_micro_lower": 0.7238154613466334,
+            "precision_micro_upper": 0.7244389027431422,
+            "precision_macro_lower": 0.7946600605560143,
+            "precision_macro_upper": 0.7954858243875585,
+            "hit_rate_all_lower": 0.6145648312611013,
+            "hit_rate_all_upper": 0.6151568975725281,
+            "hit_rate_annotated_lower": 0.8571428571428571,
+            "hit_rate_annotated_upper": 0.8579686209744013,
+            "unique_types": 163
+          }
+        },
+        "S1_budget": {
+          "all": {
+            "eligible_columns": 3071,
+            "annotated_columns": 1952,
+            "predicted_labels": 2501,
+            "correct_labels": 1727,
+            "unresolved_judgments": 1,
+            "coverage": 0.6356235753826115,
+            "precision_micro_lower": 0.6905237904838065,
+            "precision_micro_upper": 0.6909236305477809,
+            "precision_macro_lower": 0.773864412568306,
+            "precision_macro_upper": 0.7743767076502732,
+            "hit_rate_all_lower": 0.5180722891566265,
+            "hit_rate_all_upper": 0.5183979159882774,
+            "hit_rate_annotated_lower": 0.8150614754098361,
+            "hit_rate_annotated_upper": 0.8155737704918032,
+            "unique_types": 235
+          },
+          "numeric": {
+            "eligible_columns": 1382,
+            "annotated_columns": 744,
+            "predicted_labels": 757,
+            "correct_labels": 656,
+            "unresolved_judgments": 0,
+            "coverage": 0.5383502170767004,
+            "precision_micro_lower": 0.8665785997357992,
+            "precision_micro_upper": 0.8665785997357992,
+            "precision_macro_lower": 0.8743279569892473,
+            "precision_macro_upper": 0.8743279569892473,
+            "hit_rate_all_lower": 0.47467438494934877,
+            "hit_rate_all_upper": 0.47467438494934877,
+            "hit_rate_annotated_lower": 0.8817204301075269,
+            "hit_rate_annotated_upper": 0.8817204301075269,
+            "unique_types": 76
+          },
+          "textual": {
+            "eligible_columns": 1689,
+            "annotated_columns": 1208,
+            "predicted_labels": 1744,
+            "correct_labels": 1071,
+            "unresolved_judgments": 1,
+            "coverage": 0.7152161042036708,
+            "precision_micro_lower": 0.614105504587156,
+            "precision_micro_upper": 0.6146788990825688,
+            "precision_macro_lower": 0.7119895143487859,
+            "precision_macro_upper": 0.7128173289183223,
+            "hit_rate_all_lower": 0.5535820011841326,
+            "hit_rate_all_upper": 0.5541740674955595,
+            "hit_rate_annotated_lower": 0.7740066225165563,
+            "hit_rate_annotated_upper": 0.7748344370860927,
+            "unique_types": 182
+          }
+        },
+        "C1": {
+          "all": {
+            "eligible_columns": 3071,
+            "annotated_columns": 1956,
+            "predicted_labels": 2955,
+            "correct_labels": 2000,
+            "unresolved_judgments": 1,
+            "coverage": 0.6369260827092152,
+            "precision_micro_lower": 0.676818950930626,
+            "precision_micro_upper": 0.6771573604060914,
+            "precision_macro_lower": 0.8029031551270815,
+            "precision_macro_upper": 0.8034144025708443,
+            "hit_rate_all_lower": 0.5643112992510583,
+            "hit_rate_all_upper": 0.5646369260827092,
+            "hit_rate_annotated_lower": 0.8859918200408998,
+            "hit_rate_annotated_upper": 0.8865030674846626,
+            "unique_types": 241
+          },
+          "numeric": {
+            "eligible_columns": 1382,
+            "annotated_columns": 734,
+            "predicted_labels": 889,
+            "correct_labels": 691,
+            "unresolved_judgments": 0,
+            "coverage": 0.5311143270622286,
+            "precision_micro_lower": 0.7772778402699663,
+            "precision_micro_upper": 0.7772778402699663,
+            "precision_macro_lower": 0.8664396003633061,
+            "precision_macro_upper": 0.8664396003633061,
+            "hit_rate_all_lower": 0.47901591895803186,
+            "hit_rate_all_upper": 0.47901591895803186,
+            "hit_rate_annotated_lower": 0.9019073569482289,
+            "hit_rate_annotated_upper": 0.9019073569482289,
+            "unique_types": 93
+          },
+          "textual": {
+            "eligible_columns": 1689,
+            "annotated_columns": 1222,
+            "predicted_labels": 2066,
+            "correct_labels": 1309,
+            "unresolved_judgments": 1,
+            "coverage": 0.7235050325636472,
+            "precision_micro_lower": 0.6335914811229428,
+            "precision_micro_upper": 0.6340755082284608,
+            "precision_macro_lower": 0.7647396929311824,
+            "precision_macro_upper": 0.765558023536747,
+            "hit_rate_all_lower": 0.6341030195381883,
+            "hit_rate_all_upper": 0.6346950858496152,
+            "hit_rate_annotated_lower": 0.8764320785597381,
+            "hit_rate_annotated_upper": 0.8772504091653028,
+            "unique_types": 173
+          }
+        }
+      },
+      "runs": {
+        "B0": {
+          "status": {
+            "state": "completed",
+            "complete": true,
+            "scope": "full_collection",
+            "phase": null
+          },
+          "usage": {
+            "by_log_and_model": {
+              "logs_ctd.jsonl/gpt-4.1-2025-04-14": {
+                "logged_responses": 420,
+                "missing_usage": 0,
+                "input_tokens": 413047,
+                "output_tokens": 6572,
+                "cached_input_tokens": 0,
+                "response_seconds": 347.18867931049317
+              },
+              "logs_stage_1_ccta.jsonl/gpt-4.1-mini-2025-04-14": {
+                "logged_responses": 243,
+                "missing_usage": 0,
+                "input_tokens": 234016,
+                "output_tokens": 3123,
+                "cached_input_tokens": 19328,
+                "response_seconds": 211.09581947652623
+              },
+              "logs_stage_2_ccta.jsonl/gpt-4.1-mini-2025-04-14": {
+                "logged_responses": 1160,
+                "missing_usage": 0,
+                "input_tokens": 1178850,
+                "output_tokens": 14862,
+                "cached_input_tokens": 225792,
+                "response_seconds": 1004.3152920030989
+              }
+            },
+            "production_usd": null,
+            "limitations": "Successful responses only. SDK retries, failed requests and provider billing must be reconciled externally. Use execution-date prices. Judge is separate."
+          },
+          "phase_timings": [
+            {
+              "phase": "cluster_warm_cache",
+              "seconds": 4.424117169808596,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "discovery",
+              "seconds": 792.894193447195,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "annotation",
+              "seconds": 198.00139084877446,
+              "status": "interrupted_or_failed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "cluster_warm_cache",
+              "seconds": 5.288328927010298,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "discovery",
+              "seconds": 1.8449142007157207,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "annotation",
+              "seconds": 979.6512974039651,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "combine",
+              "seconds": 0.006117441225796938,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            }
+          ],
+          "completed_wall_seconds": 1784.1089685899206
+        },
+        "B0_budget": {
+          "status": {
+            "state": "completed",
+            "complete": true,
+            "scope": "full_collection",
+            "phase": null
+          },
+          "usage": {
+            "by_log_and_model": {
+              "logs_ctd.jsonl/gpt-4.1-2025-04-14": {
+                "logged_responses": 419,
+                "missing_usage": 0,
+                "input_tokens": 406281,
+                "output_tokens": 6941,
+                "cached_input_tokens": 0,
+                "response_seconds": 271.1436685542576
+              },
+              "logs_stage_1_ccta.jsonl/gpt-4.1-mini-2025-04-14": {
+                "logged_responses": 242,
+                "missing_usage": 0,
+                "input_tokens": 233469,
+                "output_tokens": 3525,
+                "cached_input_tokens": 59904,
+                "response_seconds": 183.4462935659103
+              },
+              "logs_stage_2_ccta.jsonl/gpt-4.1-mini-2025-04-14": {
+                "logged_responses": 959,
+                "missing_usage": 0,
+                "input_tokens": 996014,
+                "output_tokens": 14485,
+                "cached_input_tokens": 187904,
+                "response_seconds": 710.012160778977
+              }
+            },
+            "production_usd": null,
+            "limitations": "Successful responses only. SDK retries, failed requests and provider billing must be reconciled externally. Use execution-date prices. Judge is separate."
+          },
+          "phase_timings": [
+            {
+              "phase": "cluster_warm_cache",
+              "seconds": 7.548618000000715,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "discovery",
+              "seconds": 627.99431375321,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "annotation",
+              "seconds": 869.0357470996678,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "combine",
+              "seconds": 0.008296513929963112,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            }
+          ],
+          "completed_wall_seconds": 1504.5869753668085
+        },
+        "R1_budget": {
+          "status": {
+            "state": "completed",
+            "complete": true,
+            "scope": "full_collection",
+            "phase": null
+          },
+          "usage": {
+            "by_log_and_model": {
+              "logs_ctd.jsonl/gpt-4.1-2025-04-14": {
+                "logged_responses": 420,
+                "missing_usage": 0,
+                "input_tokens": 513567,
+                "output_tokens": 6566,
+                "cached_input_tokens": 0,
+                "response_seconds": 279.7423050105572
+              },
+              "logs_stage_1_ccta.jsonl/gpt-4.1-mini-2025-04-14": {
+                "logged_responses": 245,
+                "missing_usage": 0,
+                "input_tokens": 235843,
+                "output_tokens": 3390,
+                "cached_input_tokens": 61056,
+                "response_seconds": 169.82369961589575
+              },
+              "logs_stage_2_ccta.jsonl/gpt-4.1-mini-2025-04-14": {
+                "logged_responses": 1030,
+                "missing_usage": 0,
+                "input_tokens": 1012910,
+                "output_tokens": 14446,
+                "cached_input_tokens": 248320,
+                "response_seconds": 734.0598735054955
+              }
+            },
+            "production_usd": null,
+            "limitations": "Successful responses only. SDK retries, failed requests and provider billing must be reconciled externally. Use execution-date prices. Judge is separate."
+          },
+          "phase_timings": [
+            {
+              "phase": "cluster_warm_cache",
+              "seconds": 5.329212595708668,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "discovery",
+              "seconds": 627.3768634018488,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "annotation",
+              "seconds": 899.4696519761346,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "combine",
+              "seconds": 0.00452728196978569,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            }
+          ],
+          "completed_wall_seconds": 1532.180255255662
+        },
+        "S1_budget": {
+          "status": {
+            "state": "completed",
+            "complete": true,
+            "scope": "full_collection",
+            "phase": null
+          },
+          "usage": {
+            "by_log_and_model": {
+              "logs_ctd.jsonl/gpt-4.1-2025-04-14": {
+                "logged_responses": 421,
+                "missing_usage": 0,
+                "input_tokens": 425259,
+                "output_tokens": 6096,
+                "cached_input_tokens": 0,
+                "response_seconds": 264.91016606939957
+              },
+              "logs_stage_1_ccta.jsonl/gpt-4.1-mini-2025-04-14": {
+                "logged_responses": 240,
+                "missing_usage": 0,
+                "input_tokens": 232123,
+                "output_tokens": 3205,
+                "cached_input_tokens": 22528,
+                "response_seconds": 179.2283335570246
+              },
+              "logs_stage_2_ccta.jsonl/gpt-4.1-mini-2025-04-14": {
+                "logged_responses": 949,
+                "missing_usage": 0,
+                "input_tokens": 994105,
+                "output_tokens": 12305,
+                "cached_input_tokens": 191616,
+                "response_seconds": 683.7043907372281
+              }
+            },
+            "production_usd": null,
+            "limitations": "Successful responses only. SDK retries, failed requests and provider billing must be reconciled externally. Use execution-date prices. Judge is separate."
+          },
+          "phase_timings": [
+            {
+              "phase": "cluster_warm_cache",
+              "seconds": 7.0747882798314095,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "discovery",
+              "seconds": 636.5415402869694,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "annotation",
+              "seconds": 846.7059102081694,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "combine",
+              "seconds": 0.007647977210581303,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            }
+          ],
+          "completed_wall_seconds": 1490.3298867521808
+        },
+        "C1": {
+          "status": {
+            "state": "completed",
+            "complete": true,
+            "scope": "full_collection",
+            "phase": null
+          },
+          "usage": {
+            "source": "guarded API ledger; successful-response logs excluded to avoid double counting",
+            "by_phase_and_model": {
+              "discovery/gpt-4.1-2025-04-14": {
+                "reserved_requests": 422,
+                "returned_responses": 422,
+                "failed_requests": 0,
+                "unresolved_requests": 0,
+                "missing_usage": 0,
+                "input_tokens": 539246,
+                "output_tokens": 7468,
+                "cached_input_tokens": 0
+              },
+              "discovery/gpt-4.1-mini-2025-04-14": {
+                "reserved_requests": 244,
+                "returned_responses": 244,
+                "failed_requests": 0,
+                "unresolved_requests": 0,
+                "missing_usage": 0,
+                "input_tokens": 234861,
+                "output_tokens": 3474,
+                "cached_input_tokens": 38656
+              },
+              "annotation/gpt-4.1-mini-2025-04-14": {
+                "reserved_requests": 964,
+                "returned_responses": 964,
+                "failed_requests": 0,
+                "unresolved_requests": 0,
+                "missing_usage": 0,
+                "input_tokens": 907253,
+                "output_tokens": 13476,
+                "cached_input_tokens": 112384
+              }
+            },
+            "production_usd": null,
+            "limitations": "Failed/unresolved requests may be billable without recorded usage. Reconcile provider billing and execution-date prices. Judge is separate."
+          },
+          "phase_timings": [
+            {
+              "phase": "cluster_warm_cache",
+              "seconds": 5.081138868816197,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "discovery",
+              "seconds": 746.7199891819619,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "annotation",
+              "seconds": 888.2126626232639,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            },
+            {
+              "phase": "combine",
+              "seconds": 0.006559187080711126,
+              "status": "completed",
+              "note": "per attempt; resumed stages may be cache hits"
+            }
+          ],
+          "completed_wall_seconds": 1640.0203498611227
+        }
+      }
+    }
+  },
+  "pilots": {
+    "NYC-E": {
+      "pilot_B0": {
+        "summary": {
+          "clusters": 3,
+          "input_tokens": 1694,
+          "output_tokens": 27,
+          "note": "Pilot CTD only. No production all_annotations or main type inventory."
+        },
+        "status": {
+          "state": "completed",
+          "complete": true,
+          "scope": "pilot_seed_clusters",
+          "phase": null
+        }
+      },
+      "pilot_C1": {
+        "summary": {
+          "clusters": 3,
+          "input_tokens": 2445,
+          "output_tokens": 38,
+          "note": "Pilot CTD only. No production all_annotations or main type inventory."
+        },
+        "status": {
+          "state": "completed",
+          "complete": true,
+          "scope": "pilot_seed_clusters",
+          "phase": null
+        }
+      }
+    },
+    "NYC-CG": {
+      "pilot_B0": {
+        "summary": {
+          "clusters": 3,
+          "input_tokens": 1647,
+          "output_tokens": 36,
+          "note": "Pilot CTD only. No production all_annotations or main type inventory."
+        },
+        "status": {
+          "state": "completed",
+          "complete": true,
+          "scope": "pilot_seed_clusters",
+          "phase": null
+        }
+      },
+      "pilot_C1": {
+        "summary": {
+          "clusters": 3,
+          "input_tokens": 2376,
+          "output_tokens": 37,
+          "note": "Pilot CTD only. No production all_annotations or main type inventory."
+        },
+        "status": {
+          "state": "completed",
+          "complete": true,
+          "scope": "pilot_seed_clusters",
+          "phase": null
+        }
+      }
+    }
+  }
+}
